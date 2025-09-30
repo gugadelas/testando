@@ -7,6 +7,7 @@ import { Search, ShoppingCart, User, Menu, Star, Heart, Filter, LogOut } from 'l
 import Cart from './components/Cart.jsx'
 import Checkout from './components/Checkout.jsx'
 import Login from './components/Login.jsx'
+import ProductDetail from './components/ProductDetail.jsx'
 import './App.css'
 
 // Importar as imagens
@@ -36,8 +37,9 @@ function App() {
   const [cartItems, setCartItems] = useState([])
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('Todos')
-  const [currentView, setCurrentView] = useState('store') // 'store', 'cart', 'checkout', 'login'
+  const [currentView, setCurrentView] = useState('store') // 'store', 'cart', 'checkout', 'login', 'product'
   const [user, setUser] = useState(null) // Estado do usuário logado
+  const [selectedProduct, setSelectedProduct] = useState(null) // Produto selecionado para detalhes
 
   // Dados dos produtos - CATÁLOGO EXTENSO
   const products = [
@@ -491,6 +493,12 @@ function App() {
   })
 
   const addToCart = (productId) => {
+    if (!user) {
+      alert('Você precisa fazer login para adicionar produtos ao carrinho!');
+      setCurrentView('login');
+      return;
+    }
+    
     const product = products.find(p => p.id === productId)
     if (product) {
       setCartItems(prevItems => {
@@ -542,12 +550,29 @@ function App() {
     setCurrentView('store')
   }
 
+  const viewProduct = (productId) => {
+    const product = products.find(p => p.id === productId)
+    setSelectedProduct(product)
+    setCurrentView('product')
+  }
+
   // Renderizar view baseada no estado atual
   if (currentView === 'login') {
     return (
       <Login
         onBack={() => setCurrentView('store')}
         onLogin={handleLogin}
+      />
+    )
+  }
+
+  if (currentView === 'product' && selectedProduct) {
+    return (
+      <ProductDetail
+        product={selectedProduct}
+        onBack={() => setCurrentView('store')}
+        onAddToCart={addToCart}
+        user={user}
       />
     )
   }
@@ -675,7 +700,10 @@ function App() {
           {filteredProducts.map((product) => (
             <Card key={product.id} className="group hover:shadow-lg transition-shadow duration-300">
               <CardHeader className="p-0">
-                <div className="relative overflow-hidden rounded-t-lg">
+                <div 
+                  className="relative overflow-hidden rounded-t-lg cursor-pointer"
+                  onClick={() => viewProduct(product.id)}
+                >
                   <img
                     src={product.image}
                     alt={product.name}
@@ -696,7 +724,12 @@ function App() {
                 </div>
               </CardHeader>
               <CardContent className="p-4">
-                <CardTitle className="text-lg mb-2 line-clamp-2">{product.name}</CardTitle>
+                <CardTitle 
+                  className="text-lg mb-2 line-clamp-2 cursor-pointer hover:text-blue-600 transition-colors"
+                  onClick={() => viewProduct(product.id)}
+                >
+                  {product.name}
+                </CardTitle>
                 <CardDescription className="text-sm text-gray-600 mb-3 line-clamp-2">
                   {product.description}
                 </CardDescription>
