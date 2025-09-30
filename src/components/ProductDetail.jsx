@@ -3,18 +3,14 @@ import { Button } from '@/components/ui/button.jsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card.jsx'
 import { Badge } from '@/components/ui/badge.jsx'
 import { ArrowLeft, ShoppingCart, Star, Truck, Clock, Shield, Heart, ChevronLeft, ChevronRight } from 'lucide-react'
+import { productFeedbacks, generateRandomFeedbacks } from '../data/feedbacks.js'
+import { getProductImages } from '../data/productImages.js'
 
 const ProductDetail = ({ product, onBack, onAddToCart, user }) => {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0)
   const [selectedDelivery, setSelectedDelivery] = useState('standard')
-
-  // Múltiplas imagens para cada produto (simulando)
-  const productImages = [
-    product.image,
-    product.image, // Duplicando para simular múltiplas fotos
-    product.image,
-    product.image
-  ]
+  // Múltiplas imagens do produto
+  const productImages = getProductImages(product.id)
 
   // Opções de entrega
   const deliveryOptions = [
@@ -34,49 +30,8 @@ const ProductDetail = ({ product, onBack, onAddToCart, user }) => {
     }
   ]
 
-  // Feedbacks simulados
-  const feedbacks = [
-    {
-      id: 1,
-      user: 'João Silva',
-      rating: 5,
-      date: '15/12/2024',
-      comment: 'Produto excelente! Chegou rapidinho e exatamente como descrito. Recomendo muito!',
-      verified: true
-    },
-    {
-      id: 2,
-      user: 'Maria Santos',
-      rating: 4,
-      date: '12/12/2024',
-      comment: 'Muito bom produto, qualidade ótima. Só demorou um pouco mais que o esperado para chegar.',
-      verified: true
-    },
-    {
-      id: 3,
-      user: 'Carlos Oliveira',
-      rating: 5,
-      date: '10/12/2024',
-      comment: 'Superou minhas expectativas! Funcionamento perfeito e embalagem impecável.',
-      verified: true
-    },
-    {
-      id: 4,
-      user: 'Ana Costa',
-      rating: 4,
-      date: '08/12/2024',
-      comment: 'Produto de qualidade, vale o investimento. Atendimento da loja também foi excelente.',
-      verified: false
-    },
-    {
-      id: 5,
-      user: 'Pedro Ferreira',
-      rating: 5,
-      date: '05/12/2024',
-      comment: 'Melhor compra que fiz esse ano! Produto chegou antes do prazo e funcionando perfeitamente.',
-      verified: true
-    }
-  ]
+  // Feedbacks únicos por produto
+  const feedbacks = productFeedbacks[product.id] || generateRandomFeedbacks(product.id, product.name)
 
   const nextImage = () => {
     setSelectedImageIndex((prev) => (prev + 1) % productImages.length)

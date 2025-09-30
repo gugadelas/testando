@@ -8,6 +8,10 @@ import Cart from './components/Cart.jsx'
 import Checkout from './components/Checkout.jsx'
 import Login from './components/Login.jsx'
 import ProductDetail from './components/ProductDetail.jsx'
+import HelpCenter from './components/HelpCenter.jsx'
+import Contact from './components/Contact.jsx'
+import Warranty from './components/Warranty.jsx'
+import Returns from './components/Returns.jsx'
 import './App.css'
 
 // Importar as imagens
@@ -37,7 +41,7 @@ function App() {
   const [cartItems, setCartItems] = useState([])
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('Todos')
-  const [currentView, setCurrentView] = useState('store') // 'store', 'cart', 'checkout', 'login', 'product'
+  const [currentView, setCurrentView] = useState('store') // 'store', 'cart', 'checkout', 'login', 'product', 'help', 'contact', 'warranty', 'returns'
   const [user, setUser] = useState(null) // Estado do usuário logado
   const [selectedProduct, setSelectedProduct] = useState(null) // Produto selecionado para detalhes
 
@@ -604,6 +608,22 @@ function App() {
     )
   }
 
+  if (currentView === 'help') {
+    return <HelpCenter onBack={() => setCurrentView('store')} />
+  }
+
+  if (currentView === 'contact') {
+    return <Contact onBack={() => setCurrentView('store')} />
+  }
+
+  if (currentView === 'warranty') {
+    return <Warranty onBack={() => setCurrentView('store')} />
+  }
+
+  if (currentView === 'returns') {
+    return <Returns onBack={() => setCurrentView('store')} />
+  }
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
@@ -801,10 +821,10 @@ function App() {
             <div>
               <h4 className="font-semibold mb-4">Atendimento</h4>
               <ul className="space-y-2 text-gray-400">
-                <li>Central de Ajuda</li>
-                <li>Trocas e Devoluções</li>
-                <li>Garantia</li>
-                <li>Fale Conosco</li>
+                <li><button onClick={() => setCurrentView('help')} className="hover:text-white transition-colors">Central de Ajuda</button></li>
+                <li><button onClick={() => setCurrentView('returns')} className="hover:text-white transition-colors">Trocas e Devoluções</button></li>
+                <li><button onClick={() => setCurrentView('warranty')} className="hover:text-white transition-colors">Garantia</button></li>
+                <li><button onClick={() => setCurrentView('contact')} className="hover:text-white transition-colors">Fale Conosco</button></li>
               </ul>
             </div>
             <div>
